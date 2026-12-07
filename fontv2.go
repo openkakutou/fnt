@@ -54,6 +54,14 @@ func ParseV2(def []byte, sffData io.ReaderAt) (*FontV2, error) {
 	return font, nil
 }
 
+// V2SpriteFile returns the File a v2 .def names and whether its sprites must
+// be read: needed is false for a truetype font and when no section has a
+// File. It lets a caller find the .sff before calling ParseV2.
+func V2SpriteFile(def []byte) (file string, needed bool) {
+	font, needsSff := parseDefV2(def)
+	return font.File, needsSff
+}
+
 // parseDefV2 reads the [Def] sections of a v2 .def (loadFntV2, loadDefInfo).
 // BankType defaults to "palette" as in Ikemen GO's newFnt. needsSff is true
 // when the last section with a File is not truetype.

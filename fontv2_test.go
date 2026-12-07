@@ -319,3 +319,24 @@ func TestParseV2_BankTypeSprite_GroupsBecomeBanks(t *testing.T) {
 		t.Errorf("palette banks = %d, bank 0 glyphs = %d, want 1 and 92", len(byPalette.Banks), len(byPalette.Banks[0]))
 	}
 }
+
+func TestV2SpriteFile_NamesTheFileOfABitmapFont(t *testing.T) {
+	file, needed := V2SpriteFile(readFixture(t, "f-4x6.def"))
+	if file != "f-4x6.sff" || !needed {
+		t.Errorf("V2SpriteFile = %q, %v, want \"f-4x6.sff\", true", file, needed)
+	}
+}
+
+func TestV2SpriteFile_DoesNotNeedTheFileOfATrueTypeFont(t *testing.T) {
+	file, needed := V2SpriteFile(readFixture(t, "msgothic-tt36.def"))
+	if file == "" || needed {
+		t.Errorf("V2SpriteFile = %q, %v, want a name and false", file, needed)
+	}
+}
+
+func TestV2SpriteFile_ReturnsNothingWithoutAFileKey(t *testing.T) {
+	file, needed := V2SpriteFile([]byte("[Def]\nType = bitmap\n"))
+	if file != "" || needed {
+		t.Errorf("V2SpriteFile = %q, %v, want \"\", false", file, needed)
+	}
+}

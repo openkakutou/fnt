@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `V2SpriteFile` names the sprite file a version 2 font definition refers to, and says whether it has to be read, so a caller can locate that file before parsing the font.
+
 ## [0.2.0] - 2026-11-18
 
 ### Added
