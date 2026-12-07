@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
 ### Added
 
 - `V2SpriteFile` names the sprite file a version 2 font definition refers to, and says whether it has to be read, so a caller can locate that file before parsing the font.
@@ -23,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Read MUGEN/Ikemen GO version 1 bitmap fonts: the font settings (size, spacing, offset, colors, fixed or variable type), the image area of every character, and the decoded font image with its palette, following Ikemen GO's own rules. A damaged font file is reported with a clear error instead of crashing.
 
-[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/openkakutou/fnt/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/openkakutou/fnt/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/openkakutou/fnt/releases/tag/v0.1.0
