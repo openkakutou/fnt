@@ -4,7 +4,7 @@
 
 ## Project overview
 
-OpenKakutou `fnt` is a read/write Go library for MUGEN/Ikemen GO `.fnt` bitmap font files, v1 (embedded PCX image + character map) and v2 (text definition referencing an `.sff`), decided in roadmap decision `035`. Consumers: `game` (HUD and lifebar text), `lifebar-viewer-web`, `lifebar-editor`. It compiles to WASM and has no rendering dependency, like `sff` and `snd`.
+OpenKakutou `fnt` is a read/write Go library for MUGEN/Ikemen GO `.fnt` bitmap font files, v1 (embedded PCX image + character map) and v2 (text definition referencing an `.sff`), decided in roadmap decision `035`. Its consumers are the repos that pin it: see "Release propagation". It compiles to WASM and has no rendering dependency, like `sff` and `snd`.
 
 **Stack:** Go 1.26, compiled to WASM (`GOOS=js GOARCH=wasm`) for web consumers, imported as a Go module by native ones.
 **Type:** library
@@ -21,7 +21,7 @@ Every feature and fix must be compatible with **both MUGEN 1.0/1.1 and Ikemen GO
 
 ## Release propagation <!-- keep -->
 
-Consumers pin an exact tag (WASM download or `go.mod`), propagated by this repo's own release step, as in `sff`/`character` (roadmap decisions `016`, `025`). After `/vibe:release`, bump every consumer listed in `roadmap/repos.md`, run its tests, commit and push; stop and flag on red.
+Consumers pin an exact tag (WASM download or `go.mod`), propagated by this repo's own release step, as in `sff`/`character` (roadmap decisions `016`, `025`). After `/vibe:release`, run `python3 roadmap/dashboard/versions.py .` (from the workspace root, `kakutou/`): it prints one line per pin left behind, nothing when all are up to date (frozen repos, roadmap decision `047`, are not printed). Bump every line that names `fnt`, run its tests, commit and push; stop and flag on red; run the command again, it must print no `fnt` line.
 
 ## Development workflow (Vibe Coding)
 
