@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-24
+
+### Fixed
+- The sheets of v2 fonts are read with sff v0.12.0, as Ikemen GO reads them.
+
 ## [0.4.0] - 2026-12-24
 
 ### Added
@@ -40,7 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Read MUGEN/Ikemen GO version 1 bitmap fonts: the font settings (size, spacing, offset, colors, fixed or variable type), the image area of every character, and the decoded font image with its palette, following Ikemen GO's own rules. A damaged font file is reported with a clear error instead of crashing.
 
-[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/openkakutou/fnt/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/openkakutou/fnt/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/openkakutou/fnt/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/openkakutou/fnt/compare/v0.2.0...v0.3.0
