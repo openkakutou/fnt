@@ -16,3 +16,6 @@ Roadmap decision `035`: `cmd/wasm` exposing parse + glyph pixel resolution to Ja
 
 ## Closed 2026-12-24
 Not done, not wanted: `lifebar` (v0.16.1) imports `fnt` v0.4.1 as a Go module and draws the fonts through its own WASM module (`lifebar/view/font.go`, `lifebar/cmd/wasm`), `game/native` imports it too, and no web app asks for `fnt` alone. A second entry point would repeat what `lifebar`'s exposes. Reopen when a consumer needs a font without a lifebar.
+
+## Reopened and done 2026-12-24
+The lifebar editor needs to write a font `.def` for a `.ttf`/`.otf` in the browser: `cmd/wasm` (`OpenKakutouFnt.writeTrueTypeDef`, `parseDef`) is there, with `smoke.mjs` on CI. Glyph pixels still go through `lifebar`'s module.

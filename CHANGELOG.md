@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
+### Added
+- `WriteTrueTypeDef` writes the `.def` of a font made from a `.ttf` or `.otf` (`Type = truetype`, `File`, `Size`, `Spacing`, `Offset`, `Colors`, `BankType`) as Ikemen GO's `loadDefInfo` reads it, and `ParseV2` reads it back; `V2KeyLines` gives every key of every `[Def]` section with its line in the source and whether it is the line Ikemen GO takes.
+- A WebAssembly entry point (`cmd/wasm`, global `OpenKakutouFnt`): `writeTrueTypeDef(json)` returns `{bytes, error}`, `parseDef(bytes)` returns `{font, keyLines, error}`; `cmd/wasm/smoke.mjs` runs on CI.
+
 ## [0.4.2] - 2026-12-24
 
 ### Added
@@ -53,7 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Read MUGEN/Ikemen GO version 1 bitmap fonts: the font settings (size, spacing, offset, colors, fixed or variable type), the image area of every character, and the decoded font image with its palette, following Ikemen GO's own rules. A damaged font file is reported with a clear error instead of crashing.
 
-[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/openkakutou/fnt/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/openkakutou/fnt/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/openkakutou/fnt/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/openkakutou/fnt/compare/v0.3.1...v0.4.0
