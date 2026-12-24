@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 ---
 # v2: load the file of every `[Def]` section, as Ikemen GO does
 
@@ -19,10 +19,13 @@ Reproduce Ikemen GO's behaviour exactly:
 🔒 MUST: Ikemen GO behaviour, cited from its source (`src/font.go`, `src/image.go`), verified on a real or derived fixture.
 
 ## Acceptance Criteria
-- [ ] A `.def` with two `[Def]` sections naming two sff files gets the glyphs of both, with any overlap resolved as in Ikemen GO (cited)
-- [ ] Each load uses the `BankType` and `Type` of its own section at that point, as in Ikemen GO
-- [ ] The `ParseV2` doc comment no longer describes a narrowing; single-file fonts and their goldens are unchanged
-- [ ] A missing file in any section is a clear error naming it
+- [x] A `.def` with two `[Def]` sections naming two sff files gets the glyphs of both, with any overlap resolved as in Ikemen GO (cited)
+- [x] Each load uses the `BankType` and `Type` of its own section at that point, as in Ikemen GO
+- [x] The `ParseV2` doc comment no longer describes a narrowing; single-file fonts and their goldens are unchanged
+- [x] A missing file in any section is a clear error naming it
 
 ## Notes
 Raised after 002 (2026-11-18); the Product Owner requires Ikemen GO's behaviour.
+
+## Result (2026-12-24)
+v0.4.0, decision 002: `ParseV2Files`, `LoadV2`. No real font has several `[Def]` sections: tested on derived files against the source, not in the real program.

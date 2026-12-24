@@ -40,7 +40,7 @@ func TestLoadV2_ElecbyteF4x6_MatchesHandReadValues(t *testing.T) {
 		t.Errorf("Colors/Type/BankType/File = %d %q %q %q", f.Colors, f.Type, f.BankType, f.File)
 	}
 	want := map[rune]GlyphV2{
-		'A': {0, 65, 3, 0}, '#': {0, 35, 5, 0}, '0': {0, 48, 3, 0},
+		'A': {Group: 0, Image: 65, Width: 3, AxisX: 0}, '#': {Group: 0, Image: 35, Width: 5, AxisX: 0}, '0': {Group: 0, Image: 48, Width: 3, AxisX: 0},
 	}
 	for r, g := range want {
 		if f.Banks[0][r] != g {
@@ -58,7 +58,7 @@ func TestLoadV2_ElecbyteFont2_MatchesHandReadValues(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadV2: %v", err)
 	}
-	if f.Banks[0]['A'] != (GlyphV2{0, 65, 8, 0}) || f.Banks[0]['0'] != (GlyphV2{0, 48, 6, 0}) {
+	if f.Banks[0]['A'] != (GlyphV2{Group: 0, Image: 65, Width: 8, AxisX: 0}) || f.Banks[0]['0'] != (GlyphV2{Group: 0, Image: 48, Width: 6, AxisX: 0}) {
 		t.Errorf("glyphs A, 0 = %+v, %+v", f.Banks[0]['A'], f.Banks[0]['0'])
 	}
 }
@@ -86,7 +86,7 @@ func TestLoadV2_ElecbyteFonts_GlyphsMatchSpritesBothWays(t *testing.T) {
 						t.Errorf("sprite (%d,%d) has no glyph", s.Group, s.Image)
 						continue
 					}
-					if g != (GlyphV2{s.Group, s.Image, s.Width, s.AxisX}) {
+					if g != (GlyphV2{Group: s.Group, Image: s.Image, Width: s.Width, AxisX: s.AxisX}) {
 						t.Errorf("glyph %+v differs from sprite (%d,%d) width %d axisX %d", g, s.Group, s.Image, s.Width, s.AxisX)
 					}
 				}
@@ -110,7 +110,7 @@ func TestLoadV2_ElecbyteNum1_MatchesHandReadValues(t *testing.T) {
 	if f.Size != (Point{9, 13}) || f.Spacing != (Point{1, 1}) || f.Offset != (Point{0, 0}) || f.BankType != "palette" {
 		t.Errorf("Size/Spacing/Offset/BankType = %v %v %v %q", f.Size, f.Spacing, f.Offset, f.BankType)
 	}
-	want := map[rune]GlyphV2{'0': {0, 48, 9, 0}, '9': {0, 57, 9, 0}, 'o': {0, 111, 14, 0}}
+	want := map[rune]GlyphV2{'0': {Group: 0, Image: 48, Width: 9, AxisX: 0}, '9': {Group: 0, Image: 57, Width: 9, AxisX: 0}, 'o': {Group: 0, Image: 111, Width: 14, AxisX: 0}}
 	for r, g := range want {
 		if f.Banks[0][r] != g {
 			t.Errorf("glyph %q = %+v, want %+v", r, f.Banks[0][r], g)
@@ -272,7 +272,7 @@ func TestParseV2_DuplicateSprite_FirstOneWins(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if f.Banks[0]['!'] != (GlyphV2{0, 33, 3, 0}) {
+	if f.Banks[0]['!'] != (GlyphV2{Group: 0, Image: 33, Width: 3, AxisX: 0}) {
 		t.Errorf("'!' = %+v, want width 3 (first entry)", f.Banks[0]['!'])
 	}
 	if len(f.Banks[0]) != 93 {
@@ -305,7 +305,7 @@ func TestParseV2_BankTypeSprite_GroupsBecomeBanks(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Sprites (0,33) and (0,34) became (1,33) and (1,34).
-	if len(bySprite.Banks[1]) != 2 || bySprite.Banks[1]['!'] != (GlyphV2{1, 33, 3, 0}) {
+	if len(bySprite.Banks[1]) != 2 || bySprite.Banks[1]['!'] != (GlyphV2{Group: 1, Image: 33, Width: 3, AxisX: 0}) {
 		t.Errorf("bank 1 = %+v", bySprite.Banks[1])
 	}
 	if len(bySprite.Banks[0]) != 92 {

@@ -236,31 +236,43 @@ func parseMap(lines []string, i int, font *Font) int {
 		if len(line) > 0 && line[0] == '[' {
 			break
 		}
-		caps := mapLineRe.FindStringSubmatch(strings.SplitN(line, ";", 2)[0])
-		if len(caps) == 0 {
+		char, glyph, next, ok := mapLine(line, ofs, sizeW)
+		if !ok {
 			continue
 		}
-		char := mapChar(caps[1])
-		if len(caps[2]) > 0 {
-			ofs = toUint16(atoi(caps[2]))
-		}
-		glyph := Glyph{X: int(ofs)}
-		if len(caps[3]) > 0 {
-			width := atoi(caps[3])
-			if width < 0 {
-				ofs += toUint16(int32(ofs) - width)
-				width = 0 - width
-			}
-			glyphWidth := toUint16(width)
-			glyph.Width = int(glyphWidth)
-			ofs += glyphWidth - sizeW
-		} else {
-			glyph.Width = int(sizeW)
-		}
 		font.Glyphs[char] = glyph
-		ofs += sizeW
+		ofs = next
 	}
 	return i
+}
+
+// mapLine reads one [Map] line with the running offset ofs and the font's
+// Size.x: the character, its glyph and the offset the next line starts at. ok
+// is false for a line with no token (blank or a comment).
+func mapLine(line string, ofs, sizeW uint16) (char rune, glyph Glyph, next uint16, ok bool) {
+	caps := mapLineRe.FindStringSubmatch(strings.SplitN(line, ";", 2)[0])
+	if len(caps) == 0 {
+		return 0, Glyph{}, ofs, false
+	}
+	char = mapChar(caps[1])
+	if len(caps[2]) > 0 {
+		ofs = toUint16(atoi(caps[2]))
+	}
+	glyph = Glyph{X: int(ofs)}
+	if len(caps[3]) > 0 {
+		width := atoi(caps[3])
+		if width < 0 {
+			ofs += toUint16(int32(ofs) - width)
+			width = 0 - width
+		}
+		glyphWidth := toUint16(width)
+		glyph.Width = int(glyphWidth)
+		ofs += glyphWidth - sizeW
+	} else {
+		glyph.Width = int(sizeW)
+	}
+	ofs += sizeW
+	return char, glyph, ofs, true
 }
 
 // mapChar decodes a [Map] char token: 0x/0X hex (digits until the first

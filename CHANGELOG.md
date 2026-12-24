@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+### Added
+- `ParseV2Files` and `LoadV2` load the sprite file of every `[Def]` section that names one, each with the `Type` and `BankType` of its own section, a later file's glyph replacing an earlier one's as in Ikemen GO; `V2SpriteFiles` lists the files, `FontV2.Sheets` and `GlyphV2.Sheet` say which file a glyph is from (decision 002).
+- `ReadDocumentV1` and `ReadDocumentV2` keep a font as read and write it back: the bytes read when nothing changed, and an edit changes its own lines or bytes only, comments and unknown keys kept; `DocumentV1.Bytes` also writes the edited glyph map, strip and palette (decision 003).
+- An opt-in corpus test (`FNT_CORPUS_DIR`, `FNT_CORPUS_REPORT`, `FNT_CORPUS_PICTURES`) reads every real font with the library and with an oracle of Ikemen GO's `font.go` and `image.go`, and draws text beside the real program's pictures; it replaces the earlier corpus test (decision 001).
+
+### Changed
+- `ParseV2` refuses a definition that names several sprite files (it cut them to the last one); `ParseV2Files` reads them. `GlyphV2` has a new field `Sheet`: a positional literal of it needs field names.
+
 ## [0.3.1] - 2026-12-22
 
 ### Fixed
@@ -30,7 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Read MUGEN/Ikemen GO version 1 bitmap fonts: the font settings (size, spacing, offset, colors, fixed or variable type), the image area of every character, and the decoded font image with its palette, following Ikemen GO's own rules. A damaged font file is reported with a clear error instead of crashing.
 
-[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/openkakutou/fnt/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/openkakutou/fnt/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/openkakutou/fnt/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/openkakutou/fnt/compare/v0.1.0...v0.2.0

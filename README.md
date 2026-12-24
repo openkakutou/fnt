@@ -2,6 +2,12 @@
 
 OpenKakutou `fnt` is a read/write Go library for MUGEN/Ikemen GO `.fnt` bitmap font files, v1 (embedded PCX image + character map) and v2 (text definition referencing an `.sff`), decided in roadmap decision `035`. Consumers: `game` (HUD and lifebar text), `lifebar-viewer-web`, `lifebar-editor`. It compiles to WASM and has no rendering dependency, like `sff` and `snd`.
 
+## Use
+
+- Read: `Parse` (v1 `.fnt`), `LoadV2` / `ParseV2Files` (v2 `.def` and the `.sff` files it names).
+- Write: `ReadDocumentV1(bytes)` / `ReadDocumentV2(def)`, edit `doc.Font`, then `doc.Bytes()`: a font nothing was changed in is written as the bytes it was read from, and an edit changes its own lines or bytes only (`.vibe/decisions/003`).
+- Corpus: `FNT_CORPUS_DIR=<folders> go test -run Corpus .` reads every font of the folders with the library and with an oracle of Ikemen GO's rules (`.vibe/decisions/001`); nothing of a corpus is in the repository.
+
 Part of [OpenKakutou](https://github.com/openkakutou). Early stage: see `.vibe/backlog/` for the planned work.
 
 ## License

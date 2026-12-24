@@ -2,8 +2,6 @@ package fnt
 
 import (
 	"encoding/binary"
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 
@@ -324,54 +322,6 @@ func TestParse_NeverPanics_OnTruncatedValidFile(t *testing.T) {
 	data := buildFnt(buildPCXBlock(t, 8, 4, stripPixels(8, 4), testPalette()), "[Def]\nSize=2,4\n[Map]\nA\n")
 	for n := 0; n < len(data); n++ {
 		_, _ = Parse(data[:n])
-	}
-}
-
-func TestParse_CorpusFiles_ParseWithGlyphsStartingInsideImage(t *testing.T) {
-	dir := os.Getenv("FNT_CORPUS_DIR")
-	if dir == "" {
-		t.Skip("FNT_CORPUS_DIR not set")
-	}
-	paths, err := filepath.Glob(filepath.Join(dir, "*.fnt"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(paths) == 0 {
-		t.Fatalf("no .fnt files in %s", dir)
-	}
-	for _, p := range paths {
-		t.Run(filepath.Base(p), func(t *testing.T) {
-			data, err := os.ReadFile(p)
-			if err != nil {
-				t.Fatal(err)
-			}
-			f, err := Parse(data)
-			if err != nil {
-				t.Fatalf("Parse: %v", err)
-			}
-			if len(f.Glyphs) == 0 {
-				t.Fatal("no glyphs")
-			}
-			if len(f.Image.Pixels) != f.Image.Width*f.Image.Height {
-				t.Errorf("pixels len %d != %dx%d", len(f.Image.Pixels), f.Image.Width, f.Image.Height)
-			}
-			if f.Size.X <= 0 {
-				t.Errorf("Size.X = %d, want > 0", f.Size.X)
-			}
-			if f.Colors < 1 {
-				t.Errorf("Colors = %d, want >= 1", f.Colors)
-			}
-			if f.Type == "" {
-				t.Error("empty Type")
-			}
-			for r, g := range f.Glyphs {
-				// Ikemen GO clips a glyph running past the strip (f-6x8f.fnt's
-				// last glyph overhangs by 1 px), so only the start is checked.
-				if g.X >= f.Image.Width {
-					t.Errorf("glyph %q starts at X=%d, beyond image width %d", r, g.X, f.Image.Width)
-				}
-			}
-		})
 	}
 }
 
