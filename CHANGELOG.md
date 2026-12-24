@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-24
+
+### Added
+- `FuzzFontV1` and `FuzzFontV2` (the definition alone and with a real sprite sheet, and the documents); the fuzz targets run for 20 s each on CI.
+
+### Fixed
+- `FuzzParse` found a 145-byte font that takes 5 to 9 s to read, a PCX with a width of 3 and 25,604 bytes per line. It is sff's: the fix is in sff (unreleased), and `testdata/fuzz/FuzzParse` keeps the input; update sff for the CI fuzz step to pass.
+
 ## [0.4.1] - 2026-12-24
 
 ### Fixed
@@ -45,7 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Read MUGEN/Ikemen GO version 1 bitmap fonts: the font settings (size, spacing, offset, colors, fixed or variable type), the image area of every character, and the decoded font image with its palette, following Ikemen GO's own rules. A damaged font file is reported with a clear error instead of crashing.
 
-[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/openkakutou/fnt/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/openkakutou/fnt/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/openkakutou/fnt/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/openkakutou/fnt/compare/v0.3.0...v0.3.1
