@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Package `ttf`: the characters of a TrueType file as pictures, drawn as Ikemen GO draws them (golang/freetype, 72 DPI, full hinting, the broken `kern` table it works around). The game's storyboards already did; the lifebar library needs the same. It brings two dependencies, only for who imports the package: `golang/freetype` (FreeType License) and `golang.org/x/image` (BSD 3-Clause).
+
 ## [0.5.0] - 2026-12-24
 
 ### Added
