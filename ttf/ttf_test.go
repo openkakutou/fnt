@@ -1,6 +1,8 @@
 package ttf
 
 import (
+	"bytes"
+	"math/rand/v2"
 	"testing"
 
 	"golang.org/x/image/font/gofont/goregular"
@@ -83,6 +85,27 @@ func TestParse_RefusesWhatIsNotATrueTypeFile(t *testing.T) {
 	for _, data := range [][]byte{nil, []byte("nope"), goregular.TTF[:100]} {
 		if _, err := Parse(data); err == nil {
 			t.Errorf("%d bytes: no error", len(data))
+		}
+	}
+}
+
+// golang/freetype panics on some damaged files. Whatever the damage, a font gives an
+// error or glyphs, never a panic: they are made in the middle of a match.
+func TestADamagedFileNeverPanics(t *testing.T) {
+	random := rand.New(rand.NewPCG(1, 2))
+	for range 1500 {
+		data := bytes.Clone(goregular.TTF)
+		for range 1 + random.IntN(40) {
+			data[random.IntN(len(data))] = byte(random.IntN(256))
+		}
+		f, err := Parse(data)
+		if err != nil {
+			continue
+		}
+		for _, r := range "Ag8é" {
+			if f.Glyph(20, r) == nil {
+				t.Fatal("no glyph")
+			}
 		}
 	}
 }

@@ -7,6 +7,7 @@ package ttf
 import (
 	"bytes"
 	"encoding/binary"
+	"fmt"
 	"image"
 	"image/color"
 
@@ -47,8 +48,14 @@ type glyphSet struct {
 
 // Parse reads the bytes of a TrueType file, blanking a malformed kern table when
 // that is all golang/freetype objects to (LoadTrueTypeFont, font_gl33.go:
-// 597-611).
-func Parse(data []byte) (*Font, error) {
+// 597-611). golang/freetype panics on some damaged files: that is an error here.
+func Parse(data []byte) (parsedFont *Font, failure error) {
+	defer func() {
+		cause := recover()
+		if cause != nil {
+			parsedFont, failure = nil, fmt.Errorf("damaged TrueType file: %v", cause)
+		}
+	}()
 	parsed, err := truetype.Parse(data)
 	if err != nil && err.Error() == "freetype: invalid TrueType format: bad kern table length" {
 		parsed, err = truetype.Parse(stripKernTable(data))
@@ -95,7 +102,8 @@ func stripKernTable(ttf []byte) []byte {
 }
 
 // Glyph is the glyph of r at size pixels, rasterized the first time it is asked
-// for and kept; nil for a size under 1.
+// for and kept; nil for a size under 1. One that golang/freetype panics on, in a
+// damaged file, is invisible.
 func (f *Font) Glyph(size int, r rune) *Glyph {
 	if size < 1 {
 		return nil
@@ -108,10 +116,21 @@ func (f *Font) Glyph(size int, r rune) *Glyph {
 	}
 	g, ok := set.glyphs[r]
 	if !ok {
-		g = f.rasterize(set, r)
+		g = f.rasterizeOrBlank(set, r)
 		set.glyphs[r] = g
 	}
 	return g
+}
+
+// rasterizeOrBlank is rasterize, or a glyph with nothing to draw when the font's
+// data makes golang/freetype panic: glyphs are made in the middle of a match.
+func (f *Font) rasterizeOrBlank(set *glyphSet, r rune) (g *Glyph) {
+	defer func() {
+		if recover() != nil {
+			g = &Glyph{W: 1, H: 1}
+		}
+	}()
+	return f.rasterize(set, r)
 }
 
 // rasterize is GenerateGlyphs for one rune (font_gl33.go:456-604): the glyph
