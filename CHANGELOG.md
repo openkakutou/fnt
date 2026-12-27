@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
 ### Added
 - Package `ttf`: the characters of a TrueType file as pictures, drawn as Ikemen GO draws them (golang/freetype, 72 DPI, full hinting, the broken `kern` table it works around). The game's storyboards already did; the lifebar library needs the same. It brings two dependencies, only for who imports the package: `golang/freetype` (FreeType License) and `golang.org/x/image` (BSD 3-Clause).
 
@@ -62,7 +64,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Read MUGEN/Ikemen GO version 1 bitmap fonts: the font settings (size, spacing, offset, colors, fixed or variable type), the image area of every character, and the decoded font image with its palette, following Ikemen GO's own rules. A damaged font file is reported with a clear error instead of crashing.
 
-[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/openkakutou/fnt/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/openkakutou/fnt/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/openkakutou/fnt/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/openkakutou/fnt/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/openkakutou/fnt/compare/v0.4.0...v0.4.1
